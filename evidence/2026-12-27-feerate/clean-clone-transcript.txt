@@ -1,0 +1,41 @@
+Clean-copy verification, 2026-12-27
+Pack: pack-feerate (fee voting / load fee)
+Pinned upstream commit: 0085a1ff885d6a446369cf73a4430f75af22be55
+
+$ cp -a /tmp/night27/pack-feerate /tmp/night27/clone-feerate
+$ diff -r /tmp/night27/pack-feerate /tmp/night27/clone-feerate
+(no output; byte-identical, exit 0)
+
+$ cd /tmp/night27/clone-feerate
+$ python3 evidence/2026-12-27-feerate/harness/model.py /tmp/clone-feerate.json > /tmp/clone-feerate.log
+(exit 0)
+$ tail -n 2 /tmp/clone-feerate.log
+passed 54/54
+digest_sha256 cd7c41cda0fac221ef0706a81e2590d9e65cc0987d009518dd75534a6324eb92
+$ diff evidence/2026-12-27-feerate/logs/harness.json /tmp/clone-feerate.json
+(no output; byte-identical, exit 0)
+$ diff evidence/2026-12-27-feerate/logs/harness.log /tmp/clone-feerate.log
+(no output; byte-identical, exit 0)
+
+$ cd evidence/2026-12-27-feerate && sha256sum -c MANIFEST.sha256
+INDEX.md: OK
+REPORT.md: OK
+clean-clone-transcript.txt: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+scripts/verify-upstream-pin.sh: OK
+(exit 0; 7 files OK)
+
+$ cp -a /tmp/night27/clone-feerate/evidence/2026-12-27-feerate /tmp/night27/tamper-feerate
+$ printf 'x' >> /tmp/night27/tamper-feerate/REPORT.md
+$ cd /tmp/night27/tamper-feerate && sha256sum -c MANIFEST.sha256
+INDEX.md: OK
+REPORT.md: FAILED
+clean-clone-transcript.txt: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+scripts/verify-upstream-pin.sh: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+(exit 1, as required)
