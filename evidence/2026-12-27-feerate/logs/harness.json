@@ -1,0 +1,332 @@
+{
+  "digest_sha256": "cd7c41cda0fac221ef0706a81e2590d9e65cc0987d009518dd75534a6324eb92",
+  "model": "synthetic; does not execute postfiatd",
+  "passed": 54,
+  "results": [
+    {
+      "actual": "(10, False)",
+      "expected": "(10, False)",
+      "name": "votable-current-equals-target",
+      "ok": true
+    },
+    {
+      "actual": "(20, True)",
+      "expected": "(20, True)",
+      "name": "votable-own-vote-alone-moves-up",
+      "ok": true
+    },
+    {
+      "actual": "(10, False)",
+      "expected": "(10, False)",
+      "name": "votable-two-novotes-hold-current",
+      "ok": true
+    },
+    {
+      "actual": "(10, False)",
+      "expected": "(10, False)",
+      "name": "votable-tie-upward-keeps-lower-current",
+      "ok": true
+    },
+    {
+      "actual": "(10, True)",
+      "expected": "(10, True)",
+      "name": "votable-tie-downward-keeps-lower-target",
+      "ok": true
+    },
+    {
+      "actual": "(25, True)",
+      "expected": "(25, True)",
+      "name": "votable-intermediate-most-voted",
+      "ok": true
+    },
+    {
+      "actual": "(10, False)",
+      "expected": "(10, False)",
+      "name": "votable-above-interval-ignored",
+      "ok": true
+    },
+    {
+      "actual": "(20, False)",
+      "expected": "(20, False)",
+      "name": "votable-below-interval-ignored",
+      "ok": true
+    },
+    {
+      "actual": "(20, True)",
+      "expected": "(20, True)",
+      "name": "votable-boundaries-inclusive",
+      "ok": true
+    },
+    {
+      "actual": "(25, True)",
+      "expected": "(25, True)",
+      "name": "votable-downward-intermediate",
+      "ok": true
+    },
+    {
+      "actual": "{}",
+      "expected": "{}",
+      "name": "validation-xrpfees-all-equal",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFeeDrops': 15}",
+      "expected": "{'sfBaseFeeDrops': 15}",
+      "name": "validation-xrpfees-base-only",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}",
+      "expected": "{'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}",
+      "name": "validation-xrpfees-all-differ",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFee': 15, 'sfReserveBase': 200, 'sfReserveIncrement': 30}",
+      "expected": "{'sfBaseFee': 15, 'sfReserveBase': 200, 'sfReserveIncrement': 30}",
+      "name": "validation-legacy-all-differ",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFee': 15, 'sfReserveIncrement': 30}",
+      "expected": "{'sfBaseFee': 15, 'sfReserveIncrement': 30}",
+      "name": "validation-legacy-reserve-over-u32-omitted",
+      "ok": true
+    },
+    {
+      "actual": "{'sfReserveBase': 200}",
+      "expected": "{'sfReserveBase': 200}",
+      "name": "validation-legacy-equal-omitted",
+      "ok": true
+    },
+    {
+      "actual": "None",
+      "expected": "None",
+      "name": "voting-trusted-absent-is-novote",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFeeDrops': 20, 'sfReserveBaseDrops': 100, 'sfReserveIncrementDrops': 20}",
+      "expected": "{'sfBaseFeeDrops': 20, 'sfReserveBaseDrops': 100, 'sfReserveIncrementDrops': 20}",
+      "name": "voting-untrusted-ignored",
+      "ok": true
+    },
+    {
+      "actual": "None",
+      "expected": "None",
+      "name": "voting-illegal-amount-is-novote",
+      "ok": true
+    },
+    {
+      "actual": "None",
+      "expected": "None",
+      "name": "voting-non-native-is-novote",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFeeDrops': 10, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 20}",
+      "expected": "{'sfBaseFeeDrops': 10, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 20}",
+      "name": "voting-one-component-emits-all-three",
+      "ok": true
+    },
+    {
+      "actual": "None",
+      "expected": "None",
+      "name": "voting-no-change-no-fee-tx",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFee': 20, 'sfReserveBase': 100, 'sfReserveIncrement': 20, 'sfReferenceFeeUnits': 'FEE_UNITS_DEPRECATED'}",
+      "expected": "{'sfBaseFee': 20, 'sfReserveBase': 100, 'sfReserveIncrement': 20, 'sfReferenceFeeUnits': 'FEE_UNITS_DEPRECATED'}",
+      "name": "voting-legacy-overflow-falls-back-to-current",
+      "ok": true
+    },
+    {
+      "actual": "(False, True, True, False)",
+      "expected": "(False, True, True, False)",
+      "name": "voting-ledger-gates",
+      "ok": true
+    },
+    {
+      "actual": "'temINVALID'",
+      "expected": "'temINVALID'",
+      "name": "change-open-ledger-invalid",
+      "ok": true
+    },
+    {
+      "actual": "'tesSUCCESS'",
+      "expected": "'tesSUCCESS'",
+      "name": "change-xrpfees-complete",
+      "ok": true
+    },
+    {
+      "actual": "'temMALFORMED'",
+      "expected": "'temMALFORMED'",
+      "name": "change-xrpfees-missing-field",
+      "ok": true
+    },
+    {
+      "actual": "'temMALFORMED'",
+      "expected": "'temMALFORMED'",
+      "name": "change-xrpfees-legacy-field-forbidden",
+      "ok": true
+    },
+    {
+      "actual": "'tesSUCCESS'",
+      "expected": "'tesSUCCESS'",
+      "name": "change-legacy-complete",
+      "ok": true
+    },
+    {
+      "actual": "'temMALFORMED'",
+      "expected": "'temMALFORMED'",
+      "name": "change-legacy-missing-field",
+      "ok": true
+    },
+    {
+      "actual": "'temDISABLED'",
+      "expected": "'temDISABLED'",
+      "name": "change-legacy-drops-field-disabled",
+      "ok": true
+    },
+    {
+      "actual": "{'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}",
+      "expected": "{'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}",
+      "name": "change-apply-xrpfees-removes-legacy",
+      "ok": true
+    },
+    {
+      "actual": "(256, (256, 256), False)",
+      "expected": "(256, (256, 256), False)",
+      "name": "loadtrack-initial-state",
+      "ok": true
+    },
+    {
+      "actual": "(False, 256, 1, True)",
+      "expected": "(False, 256, 1, True)",
+      "name": "loadtrack-first-raise-deferred-but-loaded",
+      "ok": true
+    },
+    {
+      "actual": "(True, 320)",
+      "expected": "(True, 320)",
+      "name": "loadtrack-second-raise-quarter",
+      "ok": true
+    },
+    {
+      "actual": "(True, 1280)",
+      "expected": "(True, 1280)",
+      "name": "loadtrack-raise-aligns-to-remote-first",
+      "ok": true
+    },
+    {
+      "actual": "(True, 256000000)",
+      "expected": "(True, 256000000)",
+      "name": "loadtrack-raise-capped",
+      "ok": true
+    },
+    {
+      "actual": "(False, 256000000)",
+      "expected": "(False, 256000000)",
+      "name": "loadtrack-raise-at-cap-no-change",
+      "ok": true
+    },
+    {
+      "actual": "(True, 256, 0)",
+      "expected": "(True, 256, 0)",
+      "name": "loadtrack-lower-clamps-to-normal",
+      "ok": true
+    },
+    {
+      "actual": "(False, 256)",
+      "expected": "(False, 256)",
+      "name": "loadtrack-lower-at-normal-no-change",
+      "ok": true
+    },
+    {
+      "actual": "(True, 768)",
+      "expected": "(True, 768)",
+      "name": "loadtrack-lower-quarter",
+      "ok": true
+    },
+    {
+      "actual": "2048",
+      "expected": "2048",
+      "name": "loadtrack-load-factor-is-max-of-three",
+      "ok": true
+    },
+    {
+      "actual": "(1000, 2000)",
+      "expected": "(1000, 2000)",
+      "name": "loadtrack-scaling-factor-pairs",
+      "ok": true
+    },
+    {
+      "actual": "(True, 256, (256, 256))",
+      "expected": "(True, 256, (256, 256))",
+      "name": "loadtrack-cluster-zero-counts-as-loaded",
+      "ok": true
+    },
+    {
+      "actual": "0",
+      "expected": "0",
+      "name": "scale-zero-fee",
+      "ok": true
+    },
+    {
+      "actual": "10000",
+      "expected": "10000",
+      "name": "scale-normal-identity",
+      "ok": true
+    },
+    {
+      "actual": "20000",
+      "expected": "20000",
+      "name": "scale-double-at-512",
+      "ok": true
+    },
+    {
+      "actual": "12",
+      "expected": "12",
+      "name": "scale-floor-truncation",
+      "ok": true
+    },
+    {
+      "actual": "10000",
+      "expected": "10000",
+      "name": "scale-unlimited-privilege",
+      "ok": true
+    },
+    {
+      "actual": "40000",
+      "expected": "40000",
+      "name": "scale-unlimited-boundary-4x-not-privileged",
+      "ok": true
+    },
+    {
+      "actual": "20000",
+      "expected": "20000",
+      "name": "scale-unlimited-remote-dominant",
+      "ok": true
+    },
+    {
+      "actual": "'overflow'",
+      "expected": "'overflow'",
+      "name": "scale-overflow",
+      "ok": true
+    },
+    {
+      "actual": "1024",
+      "expected": "1024",
+      "name": "remote-fee-upper-median-and-defaults",
+      "ok": true
+    },
+    {
+      "actual": "(512, 0)",
+      "expected": "(512, 0)",
+      "name": "cluster-fee-median-stale-and-empty",
+      "ok": true
+    }
+  ],
+  "total": 54
+}

@@ -1,0 +1,56 @@
+PASS votable-current-equals-target actual=(10, False) expected=(10, False)
+PASS votable-own-vote-alone-moves-up actual=(20, True) expected=(20, True)
+PASS votable-two-novotes-hold-current actual=(10, False) expected=(10, False)
+PASS votable-tie-upward-keeps-lower-current actual=(10, False) expected=(10, False)
+PASS votable-tie-downward-keeps-lower-target actual=(10, True) expected=(10, True)
+PASS votable-intermediate-most-voted actual=(25, True) expected=(25, True)
+PASS votable-above-interval-ignored actual=(10, False) expected=(10, False)
+PASS votable-below-interval-ignored actual=(20, False) expected=(20, False)
+PASS votable-boundaries-inclusive actual=(20, True) expected=(20, True)
+PASS votable-downward-intermediate actual=(25, True) expected=(25, True)
+PASS validation-xrpfees-all-equal actual={} expected={}
+PASS validation-xrpfees-base-only actual={'sfBaseFeeDrops': 15} expected={'sfBaseFeeDrops': 15}
+PASS validation-xrpfees-all-differ actual={'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30} expected={'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}
+PASS validation-legacy-all-differ actual={'sfBaseFee': 15, 'sfReserveBase': 200, 'sfReserveIncrement': 30} expected={'sfBaseFee': 15, 'sfReserveBase': 200, 'sfReserveIncrement': 30}
+PASS validation-legacy-reserve-over-u32-omitted actual={'sfBaseFee': 15, 'sfReserveIncrement': 30} expected={'sfBaseFee': 15, 'sfReserveIncrement': 30}
+PASS validation-legacy-equal-omitted actual={'sfReserveBase': 200} expected={'sfReserveBase': 200}
+PASS voting-trusted-absent-is-novote actual=None expected=None
+PASS voting-untrusted-ignored actual={'sfBaseFeeDrops': 20, 'sfReserveBaseDrops': 100, 'sfReserveIncrementDrops': 20} expected={'sfBaseFeeDrops': 20, 'sfReserveBaseDrops': 100, 'sfReserveIncrementDrops': 20}
+PASS voting-illegal-amount-is-novote actual=None expected=None
+PASS voting-non-native-is-novote actual=None expected=None
+PASS voting-one-component-emits-all-three actual={'sfBaseFeeDrops': 10, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 20} expected={'sfBaseFeeDrops': 10, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 20}
+PASS voting-no-change-no-fee-tx actual=None expected=None
+PASS voting-legacy-overflow-falls-back-to-current actual={'sfBaseFee': 20, 'sfReserveBase': 100, 'sfReserveIncrement': 20, 'sfReferenceFeeUnits': 'FEE_UNITS_DEPRECATED'} expected={'sfBaseFee': 20, 'sfReserveBase': 100, 'sfReserveIncrement': 20, 'sfReferenceFeeUnits': 'FEE_UNITS_DEPRECATED'}
+PASS voting-ledger-gates actual=(False, True, True, False) expected=(False, True, True, False)
+PASS change-open-ledger-invalid actual='temINVALID' expected='temINVALID'
+PASS change-xrpfees-complete actual='tesSUCCESS' expected='tesSUCCESS'
+PASS change-xrpfees-missing-field actual='temMALFORMED' expected='temMALFORMED'
+PASS change-xrpfees-legacy-field-forbidden actual='temMALFORMED' expected='temMALFORMED'
+PASS change-legacy-complete actual='tesSUCCESS' expected='tesSUCCESS'
+PASS change-legacy-missing-field actual='temMALFORMED' expected='temMALFORMED'
+PASS change-legacy-drops-field-disabled actual='temDISABLED' expected='temDISABLED'
+PASS change-apply-xrpfees-removes-legacy actual={'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30} expected={'sfBaseFeeDrops': 15, 'sfReserveBaseDrops': 200, 'sfReserveIncrementDrops': 30}
+PASS loadtrack-initial-state actual=(256, (256, 256), False) expected=(256, (256, 256), False)
+PASS loadtrack-first-raise-deferred-but-loaded actual=(False, 256, 1, True) expected=(False, 256, 1, True)
+PASS loadtrack-second-raise-quarter actual=(True, 320) expected=(True, 320)
+PASS loadtrack-raise-aligns-to-remote-first actual=(True, 1280) expected=(True, 1280)
+PASS loadtrack-raise-capped actual=(True, 256000000) expected=(True, 256000000)
+PASS loadtrack-raise-at-cap-no-change actual=(False, 256000000) expected=(False, 256000000)
+PASS loadtrack-lower-clamps-to-normal actual=(True, 256, 0) expected=(True, 256, 0)
+PASS loadtrack-lower-at-normal-no-change actual=(False, 256) expected=(False, 256)
+PASS loadtrack-lower-quarter actual=(True, 768) expected=(True, 768)
+PASS loadtrack-load-factor-is-max-of-three actual=2048 expected=2048
+PASS loadtrack-scaling-factor-pairs actual=(1000, 2000) expected=(1000, 2000)
+PASS loadtrack-cluster-zero-counts-as-loaded actual=(True, 256, (256, 256)) expected=(True, 256, (256, 256))
+PASS scale-zero-fee actual=0 expected=0
+PASS scale-normal-identity actual=10000 expected=10000
+PASS scale-double-at-512 actual=20000 expected=20000
+PASS scale-floor-truncation actual=12 expected=12
+PASS scale-unlimited-privilege actual=10000 expected=10000
+PASS scale-unlimited-boundary-4x-not-privileged actual=40000 expected=40000
+PASS scale-unlimited-remote-dominant actual=20000 expected=20000
+PASS scale-overflow actual='overflow' expected='overflow'
+PASS remote-fee-upper-median-and-defaults actual=1024 expected=1024
+PASS cluster-fee-median-stale-and-empty actual=(512, 0) expected=(512, 0)
+passed 54/54
+digest_sha256 cd7c41cda0fac221ef0706a81e2590d9e65cc0987d009518dd75534a6324eb92
